@@ -1,0 +1,11 @@
+-- Who is kept off the boards.
+--
+-- The flag lives beside the name rather than in a set in memory, because a board is built from
+-- a query and a query cannot ask the server about a player who is not on it. It is written on
+-- every login, so an operator who grants or revokes the permission sees the board change the
+-- next time that player joins, and never before: a permission is a fact about a player and the
+-- only moment this plugin can read it is while they are here.
+--
+-- Deliberately not a child of the wildcard in paper-plugin.yml. An operator who grants
+-- uxmskills.* must not vanish from every board at once.
+ALTER TABLE {prefix}name ADD COLUMN hidden SMALLINT NOT NULL DEFAULT 0;

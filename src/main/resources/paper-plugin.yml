@@ -1,0 +1,185 @@
+name: uxmSkills
+version: '${version}'
+main: com.uxplima.skills.bootstrap.SkillsPlugin
+loader: com.uxplima.skills.bootstrap.SkillsLoader
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'Eleven skills that level from ordinary play, with stats, abilities and anti-farm.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+dependencies:
+  server:
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    VaultUnlocked:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    Treasury:
+      load: BEFORE
+      required: false
+    PlayerPoints:
+      load: BEFORE
+      required: false
+    EcoBits:
+      load: BEFORE
+      required: false
+    floodgate:
+      load: BEFORE
+      required: false
+    Geyser-Spigot:
+      load: BEFORE
+      required: false
+
+    Oraxen:
+      load: BEFORE
+      required: false
+    Nexo:
+      load: BEFORE
+      required: false
+    ItemsAdder:
+      load: BEFORE
+      required: false
+    CraftEngine:
+      load: BEFORE
+      required: false
+    MythicMobs:
+      load: BEFORE
+      required: false
+    LevelledMobs:
+      load: BEFORE
+      required: false
+    RoseStacker:
+      load: BEFORE
+      required: false
+    CustomCrops:
+      load: BEFORE
+      required: false
+    CustomFishing:
+      load: BEFORE
+      required: false
+    PyroFishingPro:
+      load: BEFORE
+      required: false
+    InfiniteFishing:
+      load: BEFORE
+      required: false
+    mcMMO:
+      load: BEFORE
+      required: false
+
+permissions:
+  uxmskills.use:
+    description: Open the windows and see your own skills
+    default: true
+  uxmskills.top:
+    description: See the leaderboards
+    default: true
+  uxmskills.language:
+    description: Choose the language you read this plugin in
+    default: true
+  uxmskills.admin.language:
+    description: Set or clear the language another player reads
+    default: op
+
+  uxmskills.skill.mining:
+    description: Earn in mining
+    default: true
+  uxmskills.skill.excavation:
+    description: Earn in excavation
+    default: true
+  uxmskills.skill.woodcutting:
+    description: Earn in woodcutting
+    default: true
+  uxmskills.skill.farming:
+    description: Earn in farming
+    default: true
+  uxmskills.skill.fishing:
+    description: Earn in fishing
+    default: true
+  uxmskills.skill.combat:
+    description: Earn in combat
+    default: true
+  uxmskills.skill.archery:
+    description: Earn in archery
+    default: true
+  uxmskills.skill.defence:
+    description: Earn in defence
+    default: true
+  uxmskills.skill.agility:
+    description: Earn in agility
+    default: true
+  uxmskills.skill.alchemy:
+    description: Earn in alchemy
+    default: true
+  uxmskills.skill.enchanting:
+    description: Earn in enchanting
+    default: true
+
+
+  uxmskills.hidden:
+    description: Keep this account off every leaderboard
+    default: false
+
+  uxmskills.admin.doctor:
+    description: Ask how this plugin is
+    default: op
+  uxmskills.admin.version:
+    description: Say which build this is
+    default: op
+  uxmskills.admin.reload:
+    description: Read every file again
+    default: op
+  uxmskills.admin.experience:
+    description: Give, take, set and level experience
+    default: op
+  uxmskills.admin.reset:
+    description: Clear a player's skills
+    default: op
+  uxmskills.admin.wipe:
+    description: Clear every skill of every player
+    default: op
+  uxmskills.admin.boost:
+    description: Boost a player, the server, or an item somebody holds
+    default: op
+  uxmskills.admin.backup:
+    description: Write and read backups
+    default: op
+  uxmskills.admin.inspect:
+    description: Read what a player holds
+    default: op
+  uxmskills.admin.diagnose:
+    description: Write a report to disk
+    default: op
+  uxmskills.admin.import:
+    description: Bring another plugin's numbers across
+    default: op
+  uxmskills.admin.stats:
+    description: Add and remove stat modifiers
+    default: op
+  uxmskills.admin.edit:
+    description: Edit a content file or a line of text from inside the game
+    default: op
+
+  uxmskills.admin.*:
+    description: Every operator command
+    default: op
+    children:
+      uxmskills.admin.doctor: true
+      uxmskills.admin.version: true
+      uxmskills.admin.reload: true
+      uxmskills.admin.experience: true
+      uxmskills.admin.reset: true
+      uxmskills.admin.wipe: true
+      uxmskills.admin.boost: true
+      uxmskills.admin.backup: true
+      uxmskills.admin.inspect: true
+      uxmskills.admin.diagnose: true
+      uxmskills.admin.import: true
+      uxmskills.admin.stats: true
+      uxmskills.admin.edit: true
+      uxmskills.admin.language: true
