@@ -13,6 +13,32 @@ public enum Keys implements MessageKey {
     DOCTOR_UNWELL(
             "admin.doctor.unwell",
             "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it."),
+    DOCTOR_CHECK_STORAGE("admin.doctor.check.storage", "storage"),
+    DOCTOR_CHECK_SKILLS("admin.doctor.check.skills", "skills"),
+    DOCTOR_CHECK_CURRENCIES("admin.doctor.check.currencies", "currencies"),
+    DOCTOR_CHECK_PLACEHOLDERS("admin.doctor.check.placeholders", "placeholders"),
+    DOCTOR_CHECK_CLAIMS("admin.doctor.check.claims", "claims"),
+    DOCTOR_CHECK_WINDOWS("admin.doctor.check.windows", "menus"),
+    DOCTOR_CURRENCIES_NONE("admin.doctor.currencies.none", "no economy plugin answered, so money rewards pay nothing"),
+    DOCTOR_CURRENCIES_NONE_MISSING(
+            "admin.doctor.currencies.none-missing",
+            "no economy plugin answered, so money rewards pay nothing; not on this server: <missing>"),
+    DOCTOR_CURRENCIES_FOUND("admin.doctor.currencies.found", "<found>"),
+    DOCTOR_CURRENCIES_FOUND_MISSING("admin.doctor.currencies.found-missing", "<found>; not on this server: <missing>"),
+    DOCTOR_STORAGE_ANSWERED("admin.doctor.storage.answered", "the database answered: <where>"),
+    DOCTOR_STORAGE_SILENT(
+            "admin.doctor.storage.silent",
+            "the storage did not answer, so nobody earns experience and no level can be read"),
+    DOCTOR_SKILLS_NONE("admin.doctor.skills.none", "no skill is turned on, so nobody earns anything"),
+    DOCTOR_SKILLS_ON("admin.doctor.skills.on", "<found> turned on"),
+    DOCTOR_PLACEHOLDERS_PUBLISHED("admin.doctor.placeholders.published", "published"),
+    DOCTOR_PLACEHOLDERS_ABSENT(
+            "admin.doctor.placeholders.absent",
+            "PlaceholderAPI is missing or loaded after this plugin, so our placeholders show nothing"),
+    DOCTOR_CLAIMS_PRESENT("admin.doctor.claims.present", "a claim plugin answered"),
+    DOCTOR_CLAIMS_ABSENT("admin.doctor.claims.absent", "no claim plugin is installed, so the land rates do nothing"),
+    DOCTOR_WINDOWS_NONE("admin.doctor.windows.none", "no menu file was read, so no menu can open"),
+    DOCTOR_WINDOWS_READ("admin.doctor.windows.read", "<count> read"),
     RELOADED("admin.reloaded", "<tag:'SKILLS'> <body>The configuration is loaded again, in <value><ms><body> ms."),
     RELOAD_FAILED("admin.reload-failed", "<etag:'ERROR'> <body>The reload failed. The console holds the reason."),
     ADMIN_GIVEN(
@@ -261,11 +287,11 @@ public enum Keys implements MessageKey {
             "<etag:'ERROR'> <body>Something went wrong while running this command. The console holds the reason."),
     COMMAND_ON_COOLDOWN(
             "command.on-cooldown", "<etag:'ERROR'> <body>Wait <value><time><body> before you use this again."),
+    COMMAND_USAGE_HEADER("command.usage-header", "<h:'Usage'>"),
     COMMAND_HELP_HEADER(
             "command.help-header", "<h:'Help'> <dim>/<value><command> <dim>(<value><page><dim>/<value><pages><dim>)"),
-    COMMAND_HELP_COMMAND("command.help-command", "<value><command>"),
-    COMMAND_HELP_SEPARATOR("command.help-separator", "<dim> : "),
-    COMMAND_HELP_DESCRIPTION("command.help-description", "<subtext><description>"),
+    COMMAND_HELP_ENTRY("command.help-entry", "<value>/<command><dim><arguments> • <subtext><description>"),
+    COMMAND_HELP_ENTRY_BARE("command.help-entry-bare", "<value>/<command><dim><arguments>"),
     COMMAND_HELP_FILL_HINT("command.help-fill-hint", "<subtext>Click to write this command."),
     COMMAND_HELP_PAGE_HINT("command.help-page-hint", "<subtext>Page <value><page>"),
     COMMAND_HELP_PREVIOUS("command.help-previous", "<value>« previous"),
@@ -319,6 +345,8 @@ public enum Keys implements MessageKey {
     MENU_EDITOR_EMPTY_CRUMB("menu.editor.empty.crumb", "Editor"),
     MENU_EDITOR_EMPTY_DESCRIPTION(
             "menu.editor.empty.description", "There is nothing to edit here.\nGo back and pick another one.");
+
+    public static final String DOCTOR_CHECKS = "admin.doctor.check";
 
     private final String path;
     private final String defaultTemplate;

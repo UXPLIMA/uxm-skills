@@ -38,7 +38,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = SkillsCommand.KEY, fallbackName = "skills", description = "See your skills")
+@FromConfig(value = SkillsCommand.KEY, fallbackName = "skills", description = "Open your skills")
 public final class SkillsCommand {
 
     public static final String KEY = "skills";
@@ -101,28 +101,28 @@ public final class SkillsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "skill", fallbackName = "skill", description = "Open one skill")
+    @FromConfig(value = "skill", fallbackName = "skill", description = "Open a skill")
     @PlayerOnly
     public void skill(Sender sender, @Arg("skill") @SuggestUsing(SkillSuggestions.KEY) String skill) {
         withSkill(sender, skill, screens::openSkill);
     }
 
     @Permission(USE)
-    @FromConfig(value = "levels", fallbackName = "levels", description = "See what every level pays")
+    @FromConfig(value = "levels", fallbackName = "levels", description = "See the reward of every level")
     @PlayerOnly
     public void levels(Sender sender, @Arg("skill") @SuggestUsing(SkillSuggestions.KEY) String skill) {
         withSkill(sender, skill, screens::openLevels);
     }
 
     @Permission(USE)
-    @FromConfig(value = "sources", fallbackName = "sources", description = "See how a skill is earned")
+    @FromConfig(value = "sources", fallbackName = "sources", description = "See how to earn experience in a skill")
     @PlayerOnly
     public void sources(Sender sender, @Arg("skill") @SuggestUsing(SkillSuggestions.KEY) String skill) {
         withSkill(sender, skill, (player, found) -> screens.openSources(player, found, Rows.Sorter.EXPERIENCE));
     }
 
     @Permission(USE)
-    @FromConfig(value = "abilities", fallbackName = "abilities", description = "See what a skill opens")
+    @FromConfig(value = "abilities", fallbackName = "abilities", description = "See what a skill unlocks")
     @PlayerOnly
     public void abilities(Sender sender, @Arg("skill") @SuggestUsing(SkillSuggestions.KEY) String skill) {
         withSkill(sender, skill, screens::openAbilities);
@@ -136,14 +136,14 @@ public final class SkillsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "rate", fallbackName = "rate", description = "See why your rate is what it is")
+    @FromConfig(value = "rate", fallbackName = "rate", description = "See how your experience rate is worked out")
     @PlayerOnly
     public void rate(Sender sender) {
         withPlayer(sender, rate::open);
     }
 
     @Permission(TOP)
-    @FromConfig(value = "top", fallbackName = "top", description = "See who is ahead in a skill")
+    @FromConfig(value = "top", fallbackName = "top", description = "See the best players of a skill")
     public void top(
             Sender sender,
             @Arg("board") @SuggestUsing(BoardSuggestions.BOARD) String board,
@@ -232,21 +232,21 @@ public final class SkillsCommand {
     }
 
     @Permission(TOP)
-    @FromConfig(value = "total", fallbackName = "total", description = "See who is ahead overall")
+    @FromConfig(value = "total", fallbackName = "total", description = "See the best players by total level")
     @PlayerOnly
     public void total(Sender sender) {
         withPlayer(sender, board::openTotal);
     }
 
     @Permission(TOP)
-    @FromConfig(value = "average", fallbackName = "average", description = "See who is ahead on average")
+    @FromConfig(value = "average", fallbackName = "average", description = "See the best players by average level")
     @PlayerOnly
     public void average(Sender sender) {
         withPlayer(sender, board::openAverage);
     }
 
     @Permission(USE)
-    @FromConfig(value = "choose", fallbackName = "choose", description = "Choose a skill to earn in")
+    @FromConfig(value = "choose", fallbackName = "choose", description = "Choose a skill to train")
     @PlayerOnly
     public void choose(Sender sender, @Arg("skill") @SuggestUsing(SkillSuggestions.KEY) String skill) {
         withSkill(sender, skill, (player, found) -> {
@@ -304,7 +304,7 @@ public final class SkillsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "refund", fallbackName = "refund", description = "Take your points back out of a skill")
+    @FromConfig(value = "refund", fallbackName = "refund", description = "Take your points back from a skill")
     @PlayerOnly
     public void refund(Sender sender, @Arg("skill") @SuggestUsing(SkillSuggestions.KEY) String skill) {
         withSkill(sender, skill, (player, found) -> {
@@ -322,7 +322,7 @@ public final class SkillsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "forget", fallbackName = "forget", description = "Stop earning in a skill")
+    @FromConfig(value = "forget", fallbackName = "forget", description = "Stop training a skill")
     @PlayerOnly
     public void forget(Sender sender, @Arg("skill") @SuggestUsing(SkillSuggestions.KEY) String skill) {
         withSkill(sender, skill, (player, found) -> {
@@ -346,7 +346,7 @@ public final class SkillsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "rank", fallbackName = "rank", description = "See where you stand")
+    @FromConfig(value = "rank", fallbackName = "rank", description = "See your rank")
     @PlayerOnly
     public void rank(Sender sender, @Arg("skill") @SuggestUsing(SkillSuggestions.KEY) String skill) {
         withPlayer(sender, player -> rankOf(player, skill));
