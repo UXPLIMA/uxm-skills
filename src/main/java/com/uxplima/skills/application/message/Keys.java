@@ -25,6 +25,7 @@ public enum Keys implements MessageKey {
             "no economy plugin answered, so money rewards pay nothing; not on this server: <missing>"),
     DOCTOR_CURRENCIES_FOUND("admin.doctor.currencies.found", "<found>"),
     DOCTOR_CURRENCIES_FOUND_MISSING("admin.doctor.currencies.found-missing", "<found>; not on this server: <missing>"),
+    DOCTOR_STORAGE_ANSWERED("admin.doctor.storage.answered", "the database answered: <where>"),
     DOCTOR_STORAGE_SILENT(
             "admin.doctor.storage.silent",
             "the storage did not answer, so nobody earns experience and no level can be read"),
