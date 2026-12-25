@@ -31,38 +31,38 @@ public final class EditorCommand {
         this.windows = Objects.requireNonNull(windows, "windows");
     }
 
-    @FromConfig(value = "open", fallbackName = "open", description = "Open the editor window")
+    @FromConfig(value = "open", fallbackName = "open", description = "Open the editor")
     @PlayerOnly
     public void open(Sender sender) {
         sender.player().ifPresent(windows::open);
     }
 
-    @FromConfig(value = "files", fallbackName = "files", description = "List the files a folder holds")
+    @FromConfig(value = "files", fallbackName = "files", description = "List the files in a folder")
     public void files(Sender sender, @Arg("folder") String folder) {
         answers.send(sender.bukkit(), content.list(folder.toLowerCase(Locale.ROOT)));
     }
 
-    @FromConfig(value = "new", fallbackName = "new", description = "Make a new file from the template")
+    @FromConfig(value = "new", fallbackName = "new", description = "Create a file from the template")
     public void create(Sender sender, @Arg("folder") String folder, @Arg("file") String file) {
         answers.send(sender.bukkit(), content.create(folder.toLowerCase(Locale.ROOT), file.toLowerCase(Locale.ROOT)));
     }
 
-    @FromConfig(value = "delete", fallbackName = "delete", description = "Take one file away")
+    @FromConfig(value = "delete", fallbackName = "delete", description = "Delete a file")
     public void delete(Sender sender, @Arg("folder") String folder, @Arg("file") String file) {
         answers.send(sender.bukkit(), content.delete(folder.toLowerCase(Locale.ROOT), file.toLowerCase(Locale.ROOT)));
     }
 
-    @FromConfig(value = "keys", fallbackName = "keys", description = "List the keys a file holds")
+    @FromConfig(value = "keys", fallbackName = "keys", description = "List the keys in a file")
     public void keys(Sender sender, @Arg("folder") String folder, @Arg("file") String file) {
         answers.send(sender.bukkit(), content.keys(folder.toLowerCase(Locale.ROOT), file));
     }
 
-    @FromConfig(value = "show", fallbackName = "show", description = "Show one key of one file")
+    @FromConfig(value = "show", fallbackName = "show", description = "Show one key of a file")
     public void show(Sender sender, @Arg("folder") String folder, @Arg("file") String file, @Arg("key") String key) {
         answers.send(sender.bukkit(), content.show(folder.toLowerCase(Locale.ROOT), file, key));
     }
 
-    @FromConfig(value = "set", fallbackName = "set", description = "Change one key of one file")
+    @FromConfig(value = "set", fallbackName = "set", description = "Change one key of a file")
     public void set(
             Sender sender,
             @Arg("folder") String folder,
@@ -72,7 +72,7 @@ public final class EditorCommand {
         answers.send(sender.bukkit(), content.set(folder.toLowerCase(Locale.ROOT), file, key, value));
     }
 
-    @FromConfig(value = "read", fallbackName = "read", description = "Read a line before rewriting it")
+    @FromConfig(value = "read", fallbackName = "read", description = "Read a message line before you change it")
     @PlayerOnly
     public void read(
             Sender sender,
@@ -83,7 +83,7 @@ public final class EditorCommand {
                         answers.send(sender.bukkit(), words.read(operator.getUniqueId(), language, key), language));
     }
 
-    @FromConfig(value = "write", fallbackName = "write", description = "Rewrite a line that was read first")
+    @FromConfig(value = "write", fallbackName = "write", description = "Change the message line you just read")
     @PlayerOnly
     public void write(
             Sender sender,

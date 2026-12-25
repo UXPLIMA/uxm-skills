@@ -5,6 +5,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
+import com.uxplima.skills.application.message.Keys;
 import com.uxplima.uxmlib.health.HealthCheck;
 import com.uxplima.uxmlib.health.HealthResult;
 
@@ -17,16 +18,15 @@ public final class PluginHealth {
                 "storage",
                 () -> answers.getAsBoolean()
                         ? HealthResult.ok(where.get())
-                        : HealthResult.fail(
-                                "the storage did not answer: nobody earns, and nobody's levels can be read"));
+                        : HealthResult.fail(Keys.DOCTOR_STORAGE_SILENT));
     }
 
     public static HealthCheck skills(IntSupplier enabled) {
         return check("skills", () -> {
             int found = enabled.getAsInt();
             return found == 0
-                    ? HealthResult.fail("no skill is switched on: nothing on this server earns anything")
-                    : HealthResult.ok(found + " skills switched on");
+                    ? HealthResult.fail(Keys.DOCTOR_SKILLS_NONE)
+                    : HealthResult.ok(Keys.DOCTOR_SKILLS_ON, "found", found);
         });
     }
 
@@ -34,10 +34,16 @@ public final class PluginHealth {
         return check("currencies", () -> {
             List<String> found = answering.get();
             List<String> missing = absent.get();
-            String notHere = missing.isEmpty() ? "" : "; not on this server: " + String.join(", ", missing);
-            return found.isEmpty()
-                    ? HealthResult.warn("no economy answered: a reward that pays money pays nothing" + notHere)
-                    : HealthResult.ok(String.join(", ", found) + notHere);
+            if (found.isEmpty()) {
+                return missing.isEmpty()
+                        ? HealthResult.warn(Keys.DOCTOR_CURRENCIES_NONE)
+                        : HealthResult.warn(Keys.DOCTOR_CURRENCIES_NONE_MISSING, "missing", String.join(", ", missing));
+            }
+            String here = String.join(", ", found);
+            return missing.isEmpty()
+                    ? HealthResult.ok(Keys.DOCTOR_CURRENCIES_FOUND, "found", here)
+                    : HealthResult.ok(
+                            Keys.DOCTOR_CURRENCIES_FOUND_MISSING, "found", here, "missing", String.join(", ", missing));
         });
     }
 
@@ -45,25 +51,24 @@ public final class PluginHealth {
         return check(
                 "placeholders",
                 () -> registered.getAsBoolean()
-                        ? HealthResult.ok("the expansion is registered")
-                        : HealthResult.warn(
-                                "no expansion is registered: PlaceholderAPI is not installed, or it loaded after us"));
+                        ? HealthResult.ok(Keys.DOCTOR_PLACEHOLDERS_PUBLISHED)
+                        : HealthResult.warn(Keys.DOCTOR_PLACEHOLDERS_ABSENT));
     }
 
     public static HealthCheck claims(BooleanSupplier installed) {
         return check(
                 "claims",
                 () -> installed.getAsBoolean()
-                        ? HealthResult.ok("a claim plugin answered")
-                        : HealthResult.ok("no claim plugin is installed, so the land rates do nothing"));
+                        ? HealthResult.ok(Keys.DOCTOR_CLAIMS_PRESENT)
+                        : HealthResult.ok(Keys.DOCTOR_CLAIMS_ABSENT));
     }
 
     public static HealthCheck windows(java.util.function.IntSupplier read) {
         return check("windows", () -> {
             int count = read.getAsInt();
             return count == 0
-                    ? HealthResult.fail("no window was read: nothing this plugin draws can open")
-                    : HealthResult.ok(count + " read");
+                    ? HealthResult.fail(Keys.DOCTOR_WINDOWS_NONE)
+                    : HealthResult.ok(Keys.DOCTOR_WINDOWS_READ, "count", count);
         });
     }
 

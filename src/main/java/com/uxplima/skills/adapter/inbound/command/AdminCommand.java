@@ -19,13 +19,14 @@ import com.uxplima.uxmlib.command.annotation.annotations.FromConfig;
 import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
+import com.uxplima.uxmlib.health.HealthLines;
 import com.uxplima.uxmlib.health.HealthReport;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.language.LanguageChoices;
 import com.uxplima.uxmlib.text.language.LanguageNames;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = AdminCommand.KEY, fallbackName = "uxmskills", description = "Administer the plugin")
+@FromConfig(value = AdminCommand.KEY, fallbackName = "uxmskills", description = "Manage player skills")
 public final class AdminCommand {
 
     public static final String KEY = "uxmskills";
@@ -61,7 +62,7 @@ public final class AdminCommand {
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
     }
 
-    @FromConfig(value = "curves", fallbackName = "curves", description = "Print what each curve preset costs")
+    @FromConfig(value = "curves", fallbackName = "curves", description = "Show what each experience curve costs")
     @Permission("uxmskills.admin.reload")
     public void curves(Sender sender) {
         operations.printCurves(sender);
@@ -77,7 +78,7 @@ public final class AdminCommand {
         operations.give(sender, player, skill, amount);
     }
 
-    @FromConfig(value = "take", fallbackName = "take", description = "Take experience off a player")
+    @FromConfig(value = "take", fallbackName = "take", description = "Take experience from a player")
     @Permission("uxmskills.admin.experience")
     public void take(
             Sender sender,
@@ -97,7 +98,7 @@ public final class AdminCommand {
         operations.set(sender, player, skill, amount);
     }
 
-    @FromConfig(value = "setlevel", fallbackName = "setlevel", description = "Put a player at a level")
+    @FromConfig(value = "setlevel", fallbackName = "setlevel", description = "Set a player's level")
     @Permission("uxmskills.admin.experience")
     public void setLevel(
             Sender sender,
@@ -107,7 +108,10 @@ public final class AdminCommand {
         operations.setLevel(sender, player, skill, level);
     }
 
-    @FromConfig(value = "addlevel", fallbackName = "addlevel", description = "Move a player by levels")
+    @FromConfig(
+            value = "addlevel",
+            fallbackName = "addlevel",
+            description = "Add levels to a player, or take some away")
     @Permission("uxmskills.admin.experience")
     public void addLevel(
             Sender sender,
@@ -117,7 +121,7 @@ public final class AdminCommand {
         operations.addLevels(sender, player, skill, levels);
     }
 
-    @FromConfig(value = "reset", fallbackName = "reset", description = "Clear one skill for a player")
+    @FromConfig(value = "reset", fallbackName = "reset", description = "Reset one skill of a player")
     @Permission("uxmskills.admin.reset")
     public void reset(
             Sender sender,
@@ -126,13 +130,13 @@ public final class AdminCommand {
         operations.resetSkill(sender, player, skill);
     }
 
-    @FromConfig(value = "resetall", fallbackName = "resetall", description = "Clear every skill for a player")
+    @FromConfig(value = "resetall", fallbackName = "resetall", description = "Reset every skill of a player")
     @Permission("uxmskills.admin.reset")
     public void resetAll(Sender sender, @Arg("player") @SuggestUsing(PlayerNames.KEY) String player) {
         operations.resetAll(sender, player);
     }
 
-    @FromConfig(value = "wipe", fallbackName = "wipe", description = "Clear every skill of every player")
+    @FromConfig(value = "wipe", fallbackName = "wipe", description = "Reset every skill of every player")
     @Permission("uxmskills.admin.wipe")
     public void wipe(Sender sender, @Arg("confirm") String confirm) {
         if (!CONFIRM.equalsIgnoreCase(confirm.trim())) {
@@ -142,7 +146,7 @@ public final class AdminCommand {
         operations.wipe(sender);
     }
 
-    @FromConfig(value = "boost", fallbackName = "boost", description = "Boost one player")
+    @FromConfig(value = "boost", fallbackName = "boost", description = "Give a player a boost")
     @Permission("uxmskills.admin.boost")
     public void boost(
             Sender sender,
@@ -152,49 +156,49 @@ public final class AdminCommand {
         operations.boost(sender, player, multiplier, minutes);
     }
 
-    @FromConfig(value = "boostall", fallbackName = "boostall", description = "Boost the whole server")
+    @FromConfig(value = "boostall", fallbackName = "boostall", description = "Give the whole server a boost")
     @Permission("uxmskills.admin.boost")
     public void boostAll(Sender sender, @Arg("multiplier") double multiplier, @Arg("minutes") int minutes) {
         operations.boostServer(sender, multiplier, minutes);
     }
 
-    @FromConfig(value = "boostoff", fallbackName = "boostoff", description = "Take every boost away")
+    @FromConfig(value = "boostoff", fallbackName = "boostoff", description = "Stop every boost")
     @Permission("uxmskills.admin.boost")
     public void boostOff(Sender sender) {
         operations.clearBoosts(sender);
     }
 
-    @FromConfig(value = "backup", fallbackName = "backup", description = "Write a backup now")
+    @FromConfig(value = "backup", fallbackName = "backup", description = "Make a backup now")
     @Permission("uxmskills.admin.backup")
     public void backup(Sender sender) {
         operations.backup(sender);
     }
 
-    @FromConfig(value = "restore", fallbackName = "restore", description = "Read a backup back in")
+    @FromConfig(value = "restore", fallbackName = "restore", description = "Restore a backup")
     @Permission("uxmskills.admin.backup")
     public void restore(Sender sender, @Arg("file") String file) {
         operations.restore(sender, file);
     }
 
-    @FromConfig(value = "inspect", fallbackName = "inspect", description = "Read what a player holds")
+    @FromConfig(value = "inspect", fallbackName = "inspect", description = "Show a player's skills")
     @Permission("uxmskills.admin.inspect")
     public void inspect(Sender sender, @Arg("player") @SuggestUsing(PlayerNames.KEY) String player) {
         operations.inspect(sender, player);
     }
 
-    @FromConfig(value = "diagnose", fallbackName = "diagnose", description = "Write a report to disk")
+    @FromConfig(value = "diagnose", fallbackName = "diagnose", description = "Write a diagnostic report to a file")
     @Permission("uxmskills.admin.diagnose")
     public void diagnose(Sender sender) {
         operations.diagnose(sender);
     }
 
-    @FromConfig(value = "import", fallbackName = "import", description = "Bring another plugin's numbers across")
+    @FromConfig(value = "import", fallbackName = "import", description = "Import skills from another plugin")
     @Permission("uxmskills.admin.import")
     public void importFrom(Sender sender, @Arg("folder") String folder) {
         operations.importFrom(sender, folder);
     }
 
-    @FromConfig(value = "statgive", fallbackName = "statgive", description = "Add a modifier to a stat")
+    @FromConfig(value = "statgive", fallbackName = "statgive", description = "Add a modifier to a player's stat")
     @Permission("uxmskills.admin.stats")
     public void statGive(
             Sender sender,
@@ -206,7 +210,7 @@ public final class AdminCommand {
         operations.addModifier(sender, player, stat, name, amount, minutes);
     }
 
-    @FromConfig(value = "stattake", fallbackName = "stattake", description = "Take a modifier off a stat")
+    @FromConfig(value = "stattake", fallbackName = "stattake", description = "Remove a modifier from a player's stat")
     @Permission("uxmskills.admin.stats")
     public void statTake(
             Sender sender,
@@ -216,7 +220,10 @@ public final class AdminCommand {
         operations.removeModifier(sender, player, stat, name);
     }
 
-    @FromConfig(value = "markitem", fallbackName = "markitem", description = "Mark the held item as a multiplier")
+    @FromConfig(
+            value = "markitem",
+            fallbackName = "markitem",
+            description = "Make the item in your hand multiply experience")
     @Permission("uxmskills.admin.boost")
     @PlayerOnly
     public void markItem(Sender sender, @Arg("multiplier") double multiplier) {
@@ -226,7 +233,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "markitemskill",
             fallbackName = "markitem skill",
-            description = "Mark the held item as a multiplier for one skill")
+            description = "Make the item in your hand multiply one skill's experience")
     @Permission("uxmskills.admin.boost")
     @PlayerOnly
     public void markItemSkill(
@@ -239,7 +246,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "markitemstat",
             fallbackName = "markitem stat",
-            description = "Mark the held item as a stat modifier")
+            description = "Make the item in your hand change a stat")
     @Permission("uxmskills.admin.boost")
     @PlayerOnly
     public void markItemStat(
@@ -247,7 +254,7 @@ public final class AdminCommand {
         operations.markHeldItemStat(sender, stat, amount);
     }
 
-    @FromConfig(value = "recalculate", fallbackName = "recalculate", description = "Rewrite every stored level")
+    @FromConfig(value = "recalculate", fallbackName = "recalculate", description = "Recalculate every stored level")
     @Permission("uxmskills.admin.reload")
     public void recalculate(Sender sender) {
         operations.recalculate(sender);
@@ -259,7 +266,7 @@ public final class AdminCommand {
         messages.send(sender.bukkit(), Keys.USAGE);
     }
 
-    @FromConfig(value = "reload", fallbackName = "reload", description = "Read every file again")
+    @FromConfig(value = "reload", fallbackName = "reload", description = "Reload every file")
     @Permission("uxmskills.admin.reload")
     public void reload(Sender sender) {
         long startedAt = System.nanoTime();
@@ -274,7 +281,7 @@ public final class AdminCommand {
         messages.send(sender.bukkit(), Keys.RELOADED, Text.placeholder("ms", String.valueOf(millis)));
     }
 
-    @FromConfig(value = "doctor", fallbackName = "doctor", description = "Ask how this plugin is")
+    @FromConfig(value = "doctor", fallbackName = "doctor", description = "Check the plugin and list any problem")
     @Permission("uxmskills.admin.doctor")
     public void doctor(Sender sender) {
         messages.send(sender.bukkit(), Keys.DOCTOR_HEADER);
@@ -282,6 +289,7 @@ public final class AdminCommand {
     }
 
     private void say(Sender sender, HealthReport report) {
+        HealthLines lines = new HealthLines(messages, Keys.DOCTOR_CHECKS);
         for (HealthReport.Entry entry : report.entries()) {
             messages.send(
                     sender.bukkit(),
@@ -290,20 +298,20 @@ public final class AdminCommand {
                         case WARN -> Keys.DOCTOR_WARN;
                         case FAIL -> Keys.DOCTOR_FAIL;
                     },
-                    Text.placeholder("check", entry.name()),
-                    Text.placeholder("said", entry.result().message()));
+                    Text.component("check", lines.name(sender.bukkit(), entry)),
+                    Text.component("said", lines.said(sender.bukkit(), entry)));
         }
         messages.send(sender.bukkit(), report.hasFailure() ? Keys.DOCTOR_UNWELL : Keys.DOCTOR_WELL);
     }
 
-    @FromConfig(value = "version", fallbackName = "version", description = "Say which build this is")
+    @FromConfig(value = "version", fallbackName = "version", description = "Show the plugin version")
     @Permission("uxmskills.admin.version")
     public void version(Sender sender) {
         messages.send(sender.bukkit(), Keys.VERSION, Text.placeholder("version", version));
     }
 
     @Permission(LANGUAGE)
-    @FromConfig(value = "lang", fallbackName = "lang", description = "Choose the language you read this in")
+    @FromConfig(value = "lang", fallbackName = "lang", description = "Choose the language you read")
     @PlayerOnly
     public void language(Sender sender) {
         Player player = player(sender);
@@ -315,7 +323,7 @@ public final class AdminCommand {
     }
 
     @Permission(LANGUAGE)
-    @FromConfig(value = "lang set", fallbackName = "lang set", description = "Read this plugin in one language")
+    @FromConfig(value = "lang set", fallbackName = "lang set", description = "Choose the language you read")
     @PlayerOnly
     public void setLanguage(Sender sender, @Arg("language") @SuggestUsing(LanguageSuggestions.KEY) String language) {
         Player player = player(sender);
@@ -341,7 +349,7 @@ public final class AdminCommand {
     }
 
     @Permission(LANGUAGE)
-    @FromConfig(value = "lang reset", fallbackName = "lang reset", description = "Follow your client's language again")
+    @FromConfig(value = "lang reset", fallbackName = "lang reset", description = "Go back to your game's language")
     @PlayerOnly
     public void resetLanguage(Sender sender) {
         Player player = player(sender);
@@ -355,7 +363,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "lang set-player",
             fallbackName = "lang set-player",
-            description = "Set the language another player reads")
+            description = "Set another player's language")
     @Permission("uxmskills.admin.language")
     public void setLanguageOf(
             Sender sender,
@@ -367,7 +375,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "lang reset-player",
             fallbackName = "lang reset-player",
-            description = "Clear the language another player chose")
+            description = "Clear another player's language choice")
     @Permission("uxmskills.admin.language")
     public void resetLanguageOf(Sender sender, @Arg("player") @SuggestUsing(PlayerNames.KEY) String name) {
         anotherPlayer().reset(sender.bukkit(), name);
